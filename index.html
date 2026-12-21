@@ -33,11 +33,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
     <!-- ?v= はバージョン番号。css/js を更新した時に番号を変えると、ブラウザに残った古いファイルではなく新しいファイルが読まれる -->
-    <link rel="stylesheet" href="base.css?v=20261221b">
-    <link rel="stylesheet" href="search.css?v=20261221b">
-    <link rel="stylesheet" href="arena.css?v=20261221b">
-    <link rel="stylesheet" href="components.css?v=20261221b">
-    <link rel="stylesheet" href="admin.css?v=20261221b">
+    <link rel="stylesheet" href="base.css?v=20261221d">
+    <link rel="stylesheet" href="search.css?v=20261221d">
+    <link rel="stylesheet" href="arena.css?v=20261221d">
+    <link rel="stylesheet" href="components.css?v=20261221d">
+    <link rel="stylesheet" href="admin.css?v=20261221d">
 </head>
 <body>
 
@@ -338,30 +338,36 @@
         </div>
         <button class="action-button" onclick="searchMaterial()">検索する</button>
 
-        <!-- ダンジョンを経験値・コインなどで並べ替え・絞り込み（search.js） -->
+        <!-- ダンジョンをコイン・経験値などで並べ替え・絞り込み（search.js）。ボタンを押すたびに結果が変わる -->
         <details id="dungeonFilter" class="filter-panel">
-            <summary class="filter-summary">🎛 ダンジョンを並べ替え・条件で絞り込む</summary>
+            <summary class="filter-summary">
+                <span class="filter-summary-text">
+                    <span class="filter-summary-title">ランキングで探す</span>
+                    <span class="filter-summary-sub">コイン・経験値などが多いダンジョンを探す</span>
+                </span>
+            </summary>
             <div class="filter-body">
                 <div class="filter-block">
-                    <p class="filter-label">並べ替え</p>
-                    <div class="filter-row">
-                        <select id="sortKey" class="filter-select" aria-label="並べ替える項目"></select>
+                    <div class="filter-head">
+                        <p class="filter-label">並べ替え</p>
                         <div class="filter-order" role="group" aria-label="並び順">
                             <button type="button" class="filter-order-btn is-active" data-order="desc" onclick="setSortOrder('desc')">多い順</button>
                             <button type="button" class="filter-order-btn" data-order="asc" onclick="setSortOrder('asc')">少ない順</button>
                         </div>
                     </div>
+                    <div id="sortTiles" class="sort-tiles" role="group" aria-label="並べ替える項目"></div>
                 </div>
                 <div class="filter-block">
-                    <p class="filter-label">条件</p>
+                    <p class="filter-label">しぼりこみ</p>
+                    <div id="presetChips" class="preset-chips"></div>
                     <div id="conditionList" class="condition-list"></div>
-                    <button type="button" class="filter-add" onclick="addCondition()">＋ 条件を追加</button>
+                    <button type="button" class="filter-add" onclick="addCondition()">＋ 数を自分で決める</button>
                 </div>
-                <p class="filter-note">キーワードを入れている時は、そのキーワードに当てはまるダンジョン（その素材が手に入るダンジョンも含む）の中から探します。「20億～40億」のように幅がある値は少ない方、「ゲリラ時」の値は使わずに比べます。</p>
-                <div class="filter-actions">
-                    <button type="button" class="action-button" onclick="searchDungeonsByStats()">この条件で探す</button>
+                <div class="filter-foot">
+                    <button type="button" class="filter-help-btn" aria-expanded="false" onclick="toggleFilterHelp(this)">比べ方について</button>
                     <button type="button" class="filter-reset" onclick="resetDungeonFilter()">リセット</button>
                 </div>
+                <p id="filterHelp" class="filter-note" hidden>キーワードを入れている時は、そのキーワードに当てはまるダンジョン（その素材が手に入るダンジョンも含む）の中から探します。「20億～40億」のように幅がある値は少ない方、「ゲリラ時」の値は使わずに比べます。</p>
             </div>
         </details>
 
@@ -569,12 +575,12 @@
 
 <!-- Excel 読み込み用の部品（SheetJS）は、data.json が無い時と管理画面で Excel を選んだ時だけ data.js が読み込む -->
 <!-- ?v= はバージョン番号（上の css と同じ。更新したら番号を変える） -->
-<script src="data.js?v=20261221b"></script>
-<script src="history.js?v=20261221b"></script>
-<script src="search.js?v=20261221b"></script>
-<script src="nav.js?v=20261221b"></script>
-<script src="render.js?v=20261221b"></script>
-<script src="admin.js?v=20261221b"></script>
-<script src="main.js?v=20261221b"></script>
+<script src="data.js?v=20261221d"></script>
+<script src="history.js?v=20261221d"></script>
+<script src="search.js?v=20261221d"></script>
+<script src="nav.js?v=20261221d"></script>
+<script src="render.js?v=20261221d"></script>
+<script src="admin.js?v=20261221d"></script>
+<script src="main.js?v=20261221d"></script>
 </body>
 </html>
