@@ -314,7 +314,7 @@ input[type="text"]:focus {
 }
 
 /* ====================================================
-   ランキングで探す（ダンジョンの並べ替え・しぼりこみ）
+   条件で探す（ダンジョンの並べ替え・しぼりこみ）
    ==================================================== */
 .filter-panel {
     margin-top: 16px;
@@ -457,41 +457,11 @@ input[type="text"]:focus {
     cursor: default;
 }
 
-/* タップで選ぶ条件 */
-.preset-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-.preset-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 7px 12px;
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--text-sub);
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-.preset-chip.is-active {
-    color: #fff;
-    background: var(--purple);
-    border-color: var(--purple);
-    box-shadow: 0 2px 8px rgba(98, 55, 207, 0.35);
-}
-
-/* 数を自分で決めた条件 */
+/* しぼりこみの条件（各自で決める） */
 .condition-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-}
-.condition-list:not(:empty) {
-    margin-top: 10px;
 }
 .condition-row {
     display: flex;
@@ -643,7 +613,7 @@ input[type="text"]:focus {
     border-radius: 10px;
 }
 
-/* ---------- ランキングの結果 ---------- */
+/* ---------- 条件で探した結果 ---------- */
 .rank-header {
     display: flex;
     align-items: baseline;
@@ -800,7 +770,6 @@ input[type="text"]:focus {
 }
 
 /* 黒メインでは --purple が明るい色になるので、白い文字が読めるよう濃い紫に固定する */
-body.dark-theme .preset-chip.is-active,
 body.dark-theme .filter-order-btn.is-active,
 body.dark-theme .cond-op {
     background: #6a3fe0;

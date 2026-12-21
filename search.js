@@ -191,19 +191,11 @@ const STAT_KEYS = [
     { key: 'point', label: '+ポイント',      short: 'ポイント', unit: '',   scale: 1,   step: 1000 }
 ];
 
-// タップするだけで使える、よく使いそうな条件（どれも「○○以上」）
-const FILTER_PRESETS = [
-    { key: 'coin',  value: '30' },
-    { key: 'coin',  value: '50' },
-    { key: 'exp',   value: '1' },
-    { key: 'exp',   value: '1.5' },
-    { key: 'stock', value: '1',  label: 'ストックあり' },
-    { key: 'limit', value: '30', label: '限界突破あり' },
-    { key: 'point', value: '5000' }
-];
-
-// conditions の1件：{ key, value, op: 'gte'|'lte', custom }（custom＝「数を自分で決める」で作った条件）
-const dungeonFilter = { sortKey: 'coin', order: 'desc', conditions: [] };
+// conditions の1件：{ key, value, op: 'gte'|'lte' }。最初から空の条件を1つ出しておく（数が空の条件は使わない）
+function emptyCondition() {
+    return { key: 'coin', value: '', op: 'gte' };
+}
+const dungeonFilter = { sortKey: 'coin', order: 'desc', conditions: [emptyCondition()] };
 
 function statByKey(key) {
     return STAT_KEYS.find(s => s.key === key);
@@ -231,24 +223,13 @@ function dungeonStats(arena) {
     return stats;
 }
 
-function presetLabel(p) {
-    const stat = statByKey(p.key);
-    return p.label || `${stat.short} ${Number(p.value).toLocaleString()}${stat.unit}以上`;
-}
-
-function isPresetActive(p) {
-    return dungeonFilter.conditions.some(c => !c.custom && c.key === p.key && c.value === p.value && c.op === 'gte');
-}
-
-// 「数を自分で決める」の行 → dungeonFilter に読み込む（タップで選んだ条件はそのまま）
+// 画面の条件の行 → dungeonFilter に読み込む
 function readFilterInputs() {
-    const rows = [...document.querySelectorAll('#conditionList .condition-row')].map(row => ({
+    dungeonFilter.conditions = [...document.querySelectorAll('#conditionList .condition-row')].map(row => ({
         key: row.querySelector('.cond-key').value,
         value: row.querySelector('.cond-value').value,
-        op: row.querySelector('.cond-op').dataset.op,
-        custom: true
+        op: row.querySelector('.cond-op').dataset.op
     }));
-    dungeonFilter.conditions = dungeonFilter.conditions.filter(c => !c.custom).concat(rows);
 }
 
 function renderFilterPanel() {
@@ -269,29 +250,17 @@ function renderFilterPanel() {
         btn.disabled = !dungeonFilter.sortKey;
     });
 
-    // タップで選べる条件
-    const presets = document.getElementById('presetChips');
-    if (presets) {
-        presets.innerHTML = FILTER_PRESETS.map((p, i) => {
-            const active = isPresetActive(p);
-            return `<button type="button" class="preset-chip${active ? ' is-active' : ''}" aria-pressed="${active}" onclick="togglePreset(${i})">
-                        ${presetLabel(p)}
-                    </button>`;
-        }).join('');
-    }
-
-    // 数を自分で決めた条件
+    // しぼりこみの条件（項目・数・以上／以下を各自で決める）
     const list = document.getElementById('conditionList');
     if (!list) return;
     list.innerHTML = dungeonFilter.conditions.map((c, i) => {
-        if (!c.custom) return '';
         const stat = statByKey(c.key);
         const options = STAT_KEYS.map(s => `<option value="${s.key}"${s.key === c.key ? ' selected' : ''}>${s.short}</option>`).join('');
         return `<div class="condition-row">
                     <select class="cond-key" aria-label="項目" onchange="onConditionKeyChange(this)">${options}</select>
                     <div class="cond-stepper">
                         <button type="button" class="cond-step" aria-label="減らす" onclick="stepCondition(this, -1)">−</button>
-                        <input type="number" class="cond-value" inputmode="decimal" min="0" step="any" value="${c.value}" aria-label="数" placeholder="0">
+                        <input type="number" class="cond-value" inputmode="decimal" min="0" step="any" value="${c.value}" aria-label="数" placeholder="—">
                         <span class="cond-unit">${stat.unit}</span>
                         <button type="button" class="cond-step" aria-label="増やす" onclick="stepCondition(this, 1)">＋</button>
                     </div>
@@ -320,19 +289,9 @@ function setSortOrder(order) {
     applyDungeonFilter();
 }
 
-// 同じ項目のタップ条件は1つだけ（「コイン30億以上」を押すと「コイン50億以上」は外れる）
-function togglePreset(index) {
-    readFilterInputs();
-    const p = FILTER_PRESETS[index];
-    const wasActive = isPresetActive(p);
-    dungeonFilter.conditions = dungeonFilter.conditions.filter(c => c.custom || c.key !== p.key);
-    if (!wasActive) dungeonFilter.conditions.push({ key: p.key, value: p.value, op: 'gte', custom: false });
-    applyDungeonFilter();
-}
-
 function addCondition() {
     readFilterInputs();
-    dungeonFilter.conditions.push({ key: 'coin', value: '', op: 'gte', custom: true });
+    dungeonFilter.conditions.push(emptyCondition());
     renderFilterPanel();
     const inputs = document.querySelectorAll('#conditionList .cond-value');
     if (inputs.length) inputs[inputs.length - 1].focus();
@@ -369,7 +328,7 @@ function toggleConditionOp(button) {
 }
 
 function resetDungeonFilter() {
-    Object.assign(dungeonFilter, { sortKey: 'coin', order: 'desc', conditions: [] });
+    Object.assign(dungeonFilter, { sortKey: 'coin', order: 'desc', conditions: [emptyCondition()] });
     applyDungeonFilter();
 }
 
@@ -476,7 +435,7 @@ function searchDungeonsByStats() {
 window.addEventListener('DOMContentLoaded', () => {
     renderFilterPanel();
 
-    // パネルを開いたら、すぐにランキングを出す
+    // パネルを開いたら、すぐに結果を出す
     const panel = document.getElementById('dungeonFilter');
     if (panel) {
         panel.addEventListener('toggle', () => {
