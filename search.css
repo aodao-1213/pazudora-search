@@ -314,6 +314,235 @@ input[type="text"]:focus {
 }
 
 /* ====================================================
+   ダンジョンの並べ替え・条件での絞り込み
+   ==================================================== */
+.filter-panel {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.filter-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+}
+.filter-summary::-webkit-details-marker {
+    display: none;
+}
+.filter-summary::after {
+    content: "▶";
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--gold-bright);
+    transition: transform 0.2s ease;
+}
+.filter-panel[open] > .filter-summary::after {
+    transform: rotate(90deg);
+}
+.filter-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.filter-block {
+    margin-top: 14px;
+}
+.filter-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-sub);
+}
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.filter-select,
+.cond-value {
+    padding: 8px 10px;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    outline: none;
+}
+.filter-select:focus,
+.cond-value:focus {
+    border-color: var(--gold-bright);
+    box-shadow: var(--glow);
+}
+/* 多い順／少ない順の切り替え */
+.filter-order {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.filter-order-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-sub);
+    background: var(--surface-2);
+    border: none;
+    cursor: pointer;
+}
+.filter-order-btn.is-active {
+    color: var(--gold-text-on);
+    background: var(--gold-grad);
+}
+.condition-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.condition-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.condition-row .cond-key {
+    flex: 0 1 200px;
+    min-width: 0;
+}
+.cond-value {
+    width: 96px;
+    flex: none;
+}
+.cond-unit {
+    min-width: 1.2em;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-sub);
+}
+.cond-remove {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.cond-remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+.filter-add {
+    margin-top: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--link);
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.filter-add:hover {
+    border-color: var(--gold-bright);
+}
+.filter-note {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.filter-actions .action-button {
+    flex: 1;
+}
+.filter-reset {
+    margin-top: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-sub);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+.filter-applied {
+    margin: -6px 0 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+/* 結果の各ダンジョンの数値（並べ替えに使った項目は金色） */
+.stat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    flex-basis: 100%;
+}
+.stat-chip {
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: normal;
+    color: var(--text-sub);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+.stat-chip b {
+    color: var(--text);
+}
+.stat-chip.is-sort {
+    color: var(--gold-text-on);
+    background: var(--gold-grad);
+    border-color: transparent;
+}
+.stat-chip.is-sort b {
+    color: var(--gold-text-on);
+}
+/* スマホでは項目名が切れないよう、条件の1件を2段（項目／数・以上以下）にする */
+@media (max-width: 480px) {
+    .condition-row {
+        flex-wrap: wrap;
+        padding: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+    }
+    .condition-row .cond-key {
+        flex: 1 1 calc(100% - 40px);
+    }
+    .condition-row .cond-remove {
+        order: 1;
+    }
+    .condition-row .cond-value,
+    .condition-row .cond-unit,
+    .condition-row .cond-op {
+        order: 2;
+    }
+    .condition-row .cond-value {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+    .filter-body {
+        padding: 4px 14px 16px;
+    }
+}
+
+/* ====================================================
    設定画面：検索履歴の一覧
    ==================================================== */
 .history-list-plain {
@@ -358,8 +587,4 @@ input[type="text"]:focus {
     text-align: center;
     color: var(--text-muted);
     padding: 20px 0;
-}
-/* 実装前のダンジョン（並びの間隔は .search-link の gap に任せる） */
-.search-link .upcoming-badge {
-    margin-right: 0;
 }

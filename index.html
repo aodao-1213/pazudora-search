@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>パズドラ 闘技場報酬＆素材検索ツール</title>
-    <meta name="description" content="パズドラの闘技場シリーズのドロップ報酬一覧と、素材がどのダンジョンで手に入るかを探せるツールです。">
+    <title>パズサーチ</title>
+    <meta name="description" content="パズドラのダンジョン報酬の一覧と、素材がどこで手に入るか、経験値やコインの多いダンジョンを探せるツールです。">
 
     <!-- X などでURLを共有した時に出るカード（画像は ogp.jpg。URLは公開サイトのものを書く） -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="パズドラ 闘技場報酬＆素材検索ツール">
-    <meta property="og:title" content="パズドラ 闘技場報酬＆素材検索ツール">
-    <meta property="og:description" content="その素材、どこで手に入る？がすぐ分かる。闘技場シリーズの報酬リストと素材検索。">
+    <meta property="og:site_name" content="パズサーチ">
+    <meta property="og:title" content="パズサーチ">
+    <meta property="og:description" content="その素材、どこで手に入る？がすぐ分かる。パズドラのダンジョン報酬リスト・素材検索・経験値やコインでの並べ替え。">
     <meta property="og:url" content="https://aodao-1213.github.io/pazudora-search/">
     <meta property="og:image" content="https://aodao-1213.github.io/pazudora-search/ogp.jpg">
     <meta property="og:image:width" content="1200">
@@ -26,18 +26,18 @@
     <meta name="theme-color" content="#3f238a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="闘技場ツール">
+    <meta name="apple-mobile-web-app-title" content="パズサーチ">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <!-- 見出し用のゲーム風フォント（読み込めない環境では通常のゴシック体で表示される） -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
     <!-- ?v= はバージョン番号。css/js を更新した時に番号を変えると、ブラウザに残った古いファイルではなく新しいファイルが読まれる -->
-    <link rel="stylesheet" href="base.css?v=20261030b">
-    <link rel="stylesheet" href="search.css?v=20261030b">
-    <link rel="stylesheet" href="arena.css?v=20261030b">
-    <link rel="stylesheet" href="components.css?v=20261030b">
-    <link rel="stylesheet" href="admin.css?v=20261030b">
+    <link rel="stylesheet" href="base.css?v=20261221b">
+    <link rel="stylesheet" href="search.css?v=20261221b">
+    <link rel="stylesheet" href="arena.css?v=20261221b">
+    <link rel="stylesheet" href="components.css?v=20261221b">
+    <link rel="stylesheet" href="admin.css?v=20261221b">
 </head>
 <body>
 
@@ -65,8 +65,8 @@
         </div>
 
         <header class="hero">
-            <p class="hero-eyebrow">ARENA REWARD &amp; SEARCH</p>
-            <h1>パズドラ 検索＆報酬ツール</h1>
+            <p class="hero-eyebrow">PAZU SEARCH</p>
+            <h1>パズサーチ</h1>
             <p class="hero-sub">利用したい機能を選んでください</p>
             <!-- データの最終更新日（main.js の displayDataUpdated() が入れる） -->
             <p class="data-updated" hidden></p>
@@ -77,7 +77,7 @@
                 <span class="top-button-icon">🔍</span>
                 <span class="top-button-text">
                     <span class="top-button-title">素材・ダンジョン検索</span>
-                    <span class="top-button-desc">素材名やダンジョン名から、どこで手に入るかを探す</span>
+                    <span class="top-button-desc">素材がどこで手に入るかを探す・経験値やコインでダンジョンを並べ替える</span>
                 </span>
             </button>
             <button class="top-button" onclick="showScreen('arena')">
@@ -337,6 +337,34 @@
             <div id="searchHistoryArea" class="history-dropdown"></div>
         </div>
         <button class="action-button" onclick="searchMaterial()">検索する</button>
+
+        <!-- ダンジョンを経験値・コインなどで並べ替え・絞り込み（search.js） -->
+        <details id="dungeonFilter" class="filter-panel">
+            <summary class="filter-summary">🎛 ダンジョンを並べ替え・条件で絞り込む</summary>
+            <div class="filter-body">
+                <div class="filter-block">
+                    <p class="filter-label">並べ替え</p>
+                    <div class="filter-row">
+                        <select id="sortKey" class="filter-select" aria-label="並べ替える項目"></select>
+                        <div class="filter-order" role="group" aria-label="並び順">
+                            <button type="button" class="filter-order-btn is-active" data-order="desc" onclick="setSortOrder('desc')">多い順</button>
+                            <button type="button" class="filter-order-btn" data-order="asc" onclick="setSortOrder('asc')">少ない順</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-block">
+                    <p class="filter-label">条件</p>
+                    <div id="conditionList" class="condition-list"></div>
+                    <button type="button" class="filter-add" onclick="addCondition()">＋ 条件を追加</button>
+                </div>
+                <p class="filter-note">キーワードを入れている時は、そのキーワードに当てはまるダンジョン（その素材が手に入るダンジョンも含む）の中から探します。「20億～40億」のように幅がある値は少ない方、「ゲリラ時」の値は使わずに比べます。</p>
+                <div class="filter-actions">
+                    <button type="button" class="action-button" onclick="searchDungeonsByStats()">この条件で探す</button>
+                    <button type="button" class="filter-reset" onclick="resetDungeonFilter()">リセット</button>
+                </div>
+            </div>
+        </details>
+
         <div id="searchResult" class="result-box"><p class="search-placeholder">ここに検索結果が表示されます。</p></div>
     </div>
 
@@ -493,11 +521,6 @@
         <section class="result-box admin-panel admin-editor" hidden>
             <h3 class="note-heading">背景の表示位置</h3>
             <p class="muted-text">ダンジョンを選び、下の画像で「見せたい場所（顔など）」をクリックしてください。その場所がカードの真ん中あたりに来るように切り抜きます（画像の端に近い場所は、はみ出さない範囲で寄せます）。拡大率も変えられます。</p>
-            <p class="muted-text">カード（ステージ一覧・ダンジョン一覧）と報酬画面の上の帯は別々に調整します。片方を変えても、もう片方は変わりません。</p>
-            <div class="admin-row">
-                <label class="admin-check"><input type="radio" name="adminBgTarget" value="card" checked onchange="selectBgTarget(this.value)"> カード（ステージ・ダンジョン一覧）</label>
-                <label class="admin-check"><input type="radio" name="adminBgTarget" value="hero" onchange="selectBgTarget(this.value)"> 報酬画面の上の帯</label>
-            </div>
             <label class="admin-field">
                 <span class="admin-label">ダンジョン（✓ は調整済み）</span>
                 <select id="adminBgSelect" class="admin-input" onchange="selectBgDungeon()"></select>
@@ -546,12 +569,12 @@
 
 <!-- Excel 読み込み用の部品（SheetJS）は、data.json が無い時と管理画面で Excel を選んだ時だけ data.js が読み込む -->
 <!-- ?v= はバージョン番号（上の css と同じ。更新したら番号を変える） -->
-<script src="data.js?v=20261030b"></script>
-<script src="history.js?v=20261030b"></script>
-<script src="search.js?v=20261030b"></script>
-<script src="nav.js?v=20261030b"></script>
-<script src="render.js?v=20261030b"></script>
-<script src="admin.js?v=20261030b"></script>
-<script src="main.js?v=20261030b"></script>
+<script src="data.js?v=20261221b"></script>
+<script src="history.js?v=20261221b"></script>
+<script src="search.js?v=20261221b"></script>
+<script src="nav.js?v=20261221b"></script>
+<script src="render.js?v=20261221b"></script>
+<script src="admin.js?v=20261221b"></script>
+<script src="main.js?v=20261221b"></script>
 </body>
-</html>
+</html>

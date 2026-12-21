@@ -1,4 +1,4 @@
-const SITE_TITLE = 'パズドラ 闘技場報酬＆素材検索ツール';
+const SITE_TITLE = 'パズサーチ';
 
 // ブラウザのタブ名（ブックマーク・履歴に出る名前）を「画面名 | サイト名」にする
 function setPageTitle(screenTitle) {
