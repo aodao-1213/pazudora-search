@@ -399,6 +399,7 @@ body.dark-theme .share-btn-x {
 
 /* ---------- 素材名の吹き出し（どちらのテーマでも暗い吹き出し） ---------- */
 .custom-tooltip {
+    display: none; /* 隠れている間も画面の外に場所を取り、スマホで横にずれるのを防ぐ */
     visibility: hidden;
     opacity: 0;
     position: absolute;
@@ -449,6 +450,7 @@ body.dark-theme .share-btn-x {
 }
 .material-badge:hover .custom-tooltip,
 .material-badge:focus .custom-tooltip {
+    display: block;
     visibility: visible;
     opacity: 1;
 }

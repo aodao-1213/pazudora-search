@@ -138,10 +138,14 @@ document.addEventListener('DOMContentLoaded', () => {
         tip.style.setProperty('--tip-shift', '0px');
         tip.classList.remove('is-below');
 
+        // 普段は display: none なので、大きさを測る間だけ表示する
+        tip.style.display = 'block';
         const rect = tip.getBoundingClientRect();
+        tip.style.display = '';
+        const screenWidth = document.documentElement.clientWidth;
         let shift = 0;
         if (rect.left < margin) shift = margin - rect.left;
-        else if (rect.right > window.innerWidth - margin) shift = (window.innerWidth - margin) - rect.right;
+        else if (rect.right > screenWidth - margin) shift = (screenWidth - margin) - rect.right;
         tip.style.setProperty('--tip-shift', `${Math.round(shift)}px`);
 
         if (rect.top < margin) tip.classList.add('is-below');

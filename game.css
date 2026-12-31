@@ -1,0 +1,83 @@
+/* ====================================================
+   ゲーム風の背景（遺跡）と、ダンジョン・ステージのカードの石壁
+   画面の作りは他の css のまま、見た目だけをここで上書きする。
+   この css の読み込みを外せば元の見た目に戻る。画像（images_ui）はすべて自作
+   ==================================================== */
+/* ---------- 背景 ---------- */
+body {
+    background: var(--bg);
+}
+/* iPhone では background-attachment: fixed が効かないので、画面に固定した要素として敷く */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(250, 247, 240, 0.5), rgba(250, 247, 240, 0.5)),
+        url(images_ui/ruins_light.jpg) center top / cover no-repeat;
+    pointer-events: none;
+}
+body.dark-theme::before {
+    background: #0b0f0e url(images_ui/ruins.jpg) center top / cover no-repeat;
+}
+/* 背景の上に直接のる文字は、読めるように濃く（黒メインでは明るく）する */
+.hero-sub,
+.breadcrumb,
+.footer-credit,
+.notice-date {
+    color: var(--text-sub);
+}
+.crumb-sep,
+.credit-separator {
+    color: inherit;
+}
+.crumb-current {
+    color: var(--text);
+}
+body:not(.dark-theme) .footer-credit a:not(.feedback-link),
+body:not(.dark-theme) .breadcrumb a {
+    color: var(--link-hover);
+}
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme .hero-sub,
+body.dark-theme .breadcrumb,
+body.dark-theme .footer-credit {
+    text-shadow: 0 1px 4px #000, 0 0 2px #000;
+}
+.hero-eyebrow {
+    background: var(--surface);
+}
+
+/* ---------- カードの地を石壁にする（枠・文字・並びは arena.css / search.css のまま） ---------- */
+.arena-tile,
+.dungeon-hero,
+.rank-card {
+    --stone: #922f2f;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.12) 70%),
+        linear-gradient(color-mix(in srgb, var(--stone) 45%, transparent), color-mix(in srgb, var(--stone) 45%, transparent)),
+        url(images_ui/stone.jpg) 0 0 / 260px auto,
+        var(--stone);
+    background-blend-mode: normal, normal, hard-light, normal;
+}
+/* 石壁の色はステージごと（render.js の stageColorClass） */
+.stone-0 { --stone: #24766c; }
+.stone-1 { --stone: #9a5a20; }
+.stone-2 { --stone: #61398e; }
+.stone-3 { --stone: #2f6796; }
+.stone-4 { --stone: #6f8c26; }
+.stone-5 { --stone: #922f2f; }
+
+/* 石の模様の上でも読めるように、経験値などの小さい文字だけ影を少し濃くする */
+.tile-sub,
+.arena-tile .dungeon-stats,
+.dungeon-hero .dungeon-stats,
+.rank-series,
+.rank-stat {
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.6);
+}

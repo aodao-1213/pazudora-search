@@ -268,9 +268,17 @@ function dungeonBadgeHtml(arena) {
     return '';
 }
 
+// カードの石壁の色（game.css の .stone-0～5）。ステージごとに変える。
+// 新しいステージは先頭に足していくので、後ろから数えて、今あるステージの色が変わらないようにする
+function stageColorClass(series) {
+    const stages = Object.keys(groupDungeonsBySeries());
+    const index = stages.indexOf(series);
+    return index < 0 ? '' : ` stone-${(stages.length - 1 - index) % 6}`;
+}
+
 // ステージ・ダンジョン一覧の1枚分（背景にモンスター画像を敷いたカード）
-function arenaTileHtml(href, title, subHtml, bg, badgeHtml = '') {
-    return `<a class="arena-tile${tileBgClass(bg)}" href="#${href}">
+function arenaTileHtml(href, title, subHtml, bg, badgeHtml = '', colorClass = '') {
+    return `<a class="arena-tile${tileBgClass(bg)}${colorClass}" href="#${href}">
                 ${tileBgHtml(bg)}
                 <span class="tile-body">
                     <span class="tile-title">${badgeHtml}${title}</span>
@@ -355,7 +363,7 @@ function stageListHtml(grouped) {
     const tiles = Object.entries(grouped).map(([seriesName, dungeons]) => {
         const sub = `<span class="tile-sub">${dungeons.length} ダンジョン</span>`;
         // 中に新しいダンジョンが1つでもあれば、ステージにも NEW を付ける
-        return arenaTileHtml(arenaHash(seriesName), seriesName, sub, stageBg(dungeons), dungeons.some(isNewDungeon) ? NEW_BADGE_HTML : '');
+        return arenaTileHtml(arenaHash(seriesName), seriesName, sub, stageBg(dungeons), dungeons.some(isNewDungeon) ? NEW_BADGE_HTML : '', stageColorClass(seriesName));
     });
     return `<div class="arena-tile-grid">${tiles.join('')}</div>`;
 }
@@ -363,7 +371,7 @@ function stageListHtml(grouped) {
 // [2] ダンジョン一覧（1つのステージ内）
 function dungeonListHtml(dungeons) {
     const tiles = dungeons.map(arena =>
-        arenaTileHtml(arenaHash(arena.series, arena.name), arena.name, dungeonStatsHtml(arena), dungeonBg(arena), dungeonBadgeHtml(arena))
+        arenaTileHtml(arenaHash(arena.series, arena.name), arena.name, dungeonStatsHtml(arena), dungeonBg(arena), dungeonBadgeHtml(arena), stageColorClass(arena.series))
     );
     return `<div class="arena-tile-grid">${tiles.join('')}</div>`;
 }
@@ -374,7 +382,7 @@ function dungeonDetailHtml(arena, dungeons) {
     const bg = heroBg(arena);
 
     let html = `<div class="dungeon-detail" id="dungeon-${safeId}">
-                    <div class="dungeon-hero${tileBgClass(bg)}">
+                    <div class="dungeon-hero${tileBgClass(bg)}${stageColorClass(arena.series)}">
                         ${tileBgHtml(bg)}
                         <div class="tile-body">
                             <h3 class="dungeon-name">${dungeonBadgeHtml(arena)}${arena.name}</h3>

@@ -417,12 +417,12 @@ function searchDungeonsByStats() {
         const value = hasSortValue
             ? `<span class="rank-value"><span class="rank-value-label">${sortStat.short}</span>${formatStatNumber(stats[sortKey])}</span>`
             : '';
-        html += `<a class="rank-card${tileBgClass(bg)}" href="#${arenaHash(arena.series, arena.name)}">
+        html += `<a class="rank-card${tileBgClass(bg)}${stageColorClass(arena.series)}" href="#${arenaHash(arena.series, arena.name)}">
                     ${tileBgHtml(bg)}
                     ${rankNo}
                     <span class="rank-body">
                         <span class="rank-series">${arena.series}</span>
-                        <span class="rank-name">${newBadgeHtml(isNewDungeon(arena))}${arena.name}</span>
+                        <span class="rank-name">${dungeonBadgeHtml(arena)}${arena.name}</span>
                         ${others ? `<span class="rank-stats">${others}</span>` : ''}
                     </span>
                     ${value}
