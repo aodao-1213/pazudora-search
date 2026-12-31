@@ -60,7 +60,7 @@ function updateScreenFromHash() {
     }
     else if (hash === 'settingsTheme') {
         show('sectionSettingsTheme');
-        setPageTitle('カラー設定');
+        setPageTitle('スタイル設定');
     }
     else if (hash === 'admin') {
         show('sectionAdmin');

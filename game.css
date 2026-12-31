@@ -1,14 +1,14 @@
 /* ====================================================
    ゲーム風の背景（遺跡）と、ダンジョン・ステージのカードの石壁
    画面の作りは他の css のまま、見た目だけをここで上書きする。
-   この css の読み込みを外せば元の見た目に戻る。画像（images_ui）はすべて自作
+   設定 → スタイル設定で「パズドラ風」の時（body.pad-style）だけ効く。「ベース」では何もしない。画像（images_ui）はすべて自作
    ==================================================== */
 /* ---------- 背景 ---------- */
-body {
+body.pad-style {
     background: var(--bg);
 }
 /* iPhone では background-attachment: fixed が効かないので、画面に固定した要素として敷く */
-body::before {
+body.pad-style::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -20,42 +20,42 @@ body::before {
         url(images_ui/ruins_light.jpg) center top / cover no-repeat;
     pointer-events: none;
 }
-body.dark-theme::before {
+body.pad-style.dark-theme::before {
     background: #0b0f0e url(images_ui/ruins.jpg) center top / cover no-repeat;
 }
 /* 背景の上に直接のる文字は、読めるように濃く（黒メインでは明るく）する */
-.hero-sub,
-.breadcrumb,
-.footer-credit,
-.notice-date {
+body.pad-style .hero-sub,
+body.pad-style .breadcrumb,
+body.pad-style .footer-credit,
+body.pad-style .notice-date {
     color: var(--text-sub);
 }
-.crumb-sep,
-.credit-separator {
+body.pad-style .crumb-sep,
+body.pad-style .credit-separator {
     color: inherit;
 }
-.crumb-current {
+body.pad-style .crumb-current {
     color: var(--text);
 }
-body:not(.dark-theme) .footer-credit a:not(.feedback-link),
-body:not(.dark-theme) .breadcrumb a {
+body.pad-style:not(.dark-theme) .footer-credit a:not(.feedback-link),
+body.pad-style:not(.dark-theme) .breadcrumb a {
     color: var(--link-hover);
 }
-body.dark-theme h1,
-body.dark-theme h2,
-body.dark-theme .hero-sub,
-body.dark-theme .breadcrumb,
-body.dark-theme .footer-credit {
+body.pad-style.dark-theme h1,
+body.pad-style.dark-theme h2,
+body.pad-style.dark-theme .hero-sub,
+body.pad-style.dark-theme .breadcrumb,
+body.pad-style.dark-theme .footer-credit {
     text-shadow: 0 1px 4px #000, 0 0 2px #000;
 }
-.hero-eyebrow {
+body.pad-style .hero-eyebrow {
     background: var(--surface);
 }
 
 /* ---------- カードの地を石壁にする（枠・文字・並びは arena.css / search.css のまま） ---------- */
-.arena-tile,
-.dungeon-hero,
-.rank-card {
+body.pad-style .arena-tile,
+body.pad-style .dungeon-hero,
+body.pad-style .rank-card {
     --stone: #922f2f;
     background:
         linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.12) 70%),
@@ -65,19 +65,37 @@ body.dark-theme .footer-credit {
     background-blend-mode: normal, normal, hard-light, normal;
 }
 /* 石壁の色はステージごと（render.js の stageColorClass） */
-.stone-0 { --stone: #24766c; }
-.stone-1 { --stone: #9a5a20; }
-.stone-2 { --stone: #61398e; }
-.stone-3 { --stone: #2f6796; }
-.stone-4 { --stone: #6f8c26; }
-.stone-5 { --stone: #922f2f; }
+body.pad-style .stone-0 { --stone: #24766c; }
+body.pad-style .stone-1 { --stone: #9a5a20; }
+body.pad-style .stone-2 { --stone: #61398e; }
+body.pad-style .stone-3 { --stone: #2f6796; }
+body.pad-style .stone-4 { --stone: #6f8c26; }
+body.pad-style .stone-5 { --stone: #922f2f; }
 
 /* 石の模様の上でも読めるように、経験値などの小さい文字だけ影を少し濃くする */
-.tile-sub,
-.arena-tile .dungeon-stats,
-.dungeon-hero .dungeon-stats,
-.rank-series,
-.rank-stat {
+body.pad-style .tile-sub,
+body.pad-style .arena-tile .dungeon-stats,
+body.pad-style .dungeon-hero .dungeon-stats,
+body.pad-style .rank-series,
+body.pad-style .rank-stat {
     color: rgba(255, 255, 255, 0.88);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- スタイル設定：スタイルの見本（どちらのスタイルでも表示する） ---------- */
+.style-heading {
+    margin: 22px 0 0;
+    font-size: 15px;
+    color: var(--text);
+}
+.theme-swatch-base {
+    background:
+        linear-gradient(120deg, #24164f, #6237cf) center / calc(100% - 24px) 42px no-repeat,
+        linear-gradient(135deg, #e6dffa, #f6ead6);
+}
+.theme-swatch-pad {
+    background:
+        linear-gradient(90deg, rgba(110, 24, 24, 0.55), rgba(110, 24, 24, 0.55)) center / calc(100% - 24px) 42px no-repeat,
+        url(images_ui/stone.jpg) center / calc(100% - 24px) 42px no-repeat,
+        url(images_ui/ruins_light.jpg) center 20% / cover no-repeat;
 }

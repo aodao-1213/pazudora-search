@@ -33,15 +33,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
     <!-- ?v= はバージョン番号。css/js を更新した時に番号を変えると、ブラウザに残った古いファイルではなく新しいファイルが読まれる -->
-    <link rel="stylesheet" href="base.css?v=20261231d">
-    <link rel="stylesheet" href="search.css?v=20261231d">
-    <link rel="stylesheet" href="arena.css?v=20261231d">
-    <link rel="stylesheet" href="components.css?v=20261231d">
-    <link rel="stylesheet" href="admin.css?v=20261231d">
+    <link rel="stylesheet" href="base.css?v=20261231e">
+    <link rel="stylesheet" href="search.css?v=20261231e">
+    <link rel="stylesheet" href="arena.css?v=20261231e">
+    <link rel="stylesheet" href="components.css?v=20261231e">
+    <link rel="stylesheet" href="admin.css?v=20261231e">
     <!-- ゲーム風の背景とカードの見た目（他の css の後に読み込む） -->
-    <link rel="stylesheet" href="game.css?v=20261231d">
+    <link rel="stylesheet" href="game.css?v=20261231e">
 </head>
-<body>
+<body class="pad-style">
+<!-- 保存してあるスタイル・カラーを、画面が出る前に反映する（読み込み中のちらつき防止。切り替えの処理は history.js） -->
+<script>
+    if (localStorage.getItem('siteStyle') === 'base') document.body.classList.remove('pad-style');
+    if (localStorage.getItem('padTheme') === 'dark') document.body.classList.add('dark-theme');
+</script>
 
 <!-- メンテナンス画面（普段は非表示） -->
 <div id="maintenanceScreen" class="hidden maintenance-screen">
@@ -132,11 +137,14 @@
                 </div>
             </div>
 
-            <!-- ★ 追加: カラー設定へのリンクメニュー -->
+            <!-- スタイル設定（ベース／パズドラ風・白メイン／黒メイン）へのリンクメニュー -->
             <div class="settings-menu-item" onclick="showScreen('settingsTheme')">
                 <div class="settings-item-left">
                     <span class="settings-item-icon">🎨</span>
-                    <span class="settings-item-text">カラー設定</span>
+                    <span class="settings-item-texts">
+                        <span class="settings-item-text">スタイル設定</span>
+                        <span class="settings-item-sub">見た目（ベース／パズドラ風）と色を選ぶ</span>
+                    </span>
                 </div>
                 <div class="settings-item-right">
                     <span class="settings-item-arrow">➤</span>
@@ -165,13 +173,27 @@
         </div>
     </div>
 
-    <!-- 🎨設定画面（カラー設定サブページ） -->
+    <!-- 🎨設定画面（スタイル設定サブページ） -->
     <div id="sectionSettingsTheme" class="hidden">
         <button class="back-button" onclick="showScreen('settings')">← 設定に戻る</button>
-        <h2>🎨 カラー設定</h2>
+        <h2>🎨 スタイル設定</h2>
         
         <div class="result-box note-box">
-            <p class="muted-text">ツールの外観（テーマカラー）を切り替えることができます。</p>
+            <p class="muted-text">見た目の種類と色を選べます。選んだ設定は、このブラウザに保存されます。</p>
+
+            <h3 class="style-heading">スタイル</h3>
+            <div class="theme-options">
+                <button class="theme-option" data-style-option="base" onclick="setStyle('base')">
+                    <span class="theme-swatch theme-swatch-base"></span>
+                    <span>ベース</span>
+                </button>
+                <button class="theme-option" data-style-option="pad" onclick="setStyle('pad')">
+                    <span class="theme-swatch theme-swatch-pad"></span>
+                    <span>パズドラ風</span>
+                </button>
+            </div>
+
+            <h3 class="style-heading">カラー</h3>
 
             <div class="theme-options">
                 <button class="theme-option" data-theme-option="dark" onclick="setTheme('dark')">
@@ -576,12 +598,12 @@
 
 <!-- Excel 読み込み用の部品（SheetJS）は、data.json が無い時と管理画面で Excel を選んだ時だけ data.js が読み込む -->
 <!-- ?v= はバージョン番号（上の css と同じ。更新したら番号を変える） -->
-<script src="data.js?v=20261231d"></script>
-<script src="history.js?v=20261231d"></script>
-<script src="search.js?v=20261231d"></script>
-<script src="nav.js?v=20261231d"></script>
-<script src="render.js?v=20261231d"></script>
-<script src="admin.js?v=20261231d"></script>
-<script src="main.js?v=20261231d"></script>
+<script src="data.js?v=20261231e"></script>
+<script src="history.js?v=20261231e"></script>
+<script src="search.js?v=20261231e"></script>
+<script src="nav.js?v=20261231e"></script>
+<script src="render.js?v=20261231e"></script>
+<script src="admin.js?v=20261231e"></script>
+<script src="main.js?v=20261231e"></script>
 </body>
 </html>

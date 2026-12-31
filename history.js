@@ -151,6 +151,23 @@ function setTheme(theme) {
     updateThemeButtons();
 }
 
+// スタイル（見た目の種類）：'pad'＝パズドラ風（game.css が効く。初期値）／ 'base'＝ベース（今までの見た目）
+// 白メイン・黒メインとは別の設定なので、どちらのスタイルとも組み合わせられる
+function setStyle(style) {
+    const value = style === 'base' ? 'base' : 'pad';
+    document.body.classList.toggle('pad-style', value === 'pad');
+    localStorage.setItem('siteStyle', value);
+    updateStyleButtons();
+}
+
+// スタイル設定画面で、今使っているスタイルのカードに「使用中」を付ける
+function updateStyleButtons() {
+    const current = document.body.classList.contains('pad-style') ? 'pad' : 'base';
+    document.querySelectorAll('[data-style-option]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.styleOption === current);
+    });
+}
+
 // カラー設定画面で、今使っているテーマのカードに「使用中」を付ける
 function updateThemeButtons() {
     const current = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
@@ -166,4 +183,5 @@ window.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('dark-theme');
     }
     updateThemeButtons();
+    updateStyleButtons();
 });
